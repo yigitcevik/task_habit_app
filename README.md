@@ -4,7 +4,7 @@ Bu proje, bir mülakat çalışması (**Interview Case**) olarak geliştirilmiş
 
 ---
 
-## � Güncelleme Notları
+## Güncelleme Notları
 
 ### Kalıcı Fake Server Desteği
 
@@ -17,7 +17,7 @@ Bu proje, bir mülakat çalışması (**Interview Case**) olarak geliştirilmiş
 
 ---
 
-## �🚀 Nasıl Çalıştırılır?
+## Nasıl Çalıştırılır?
 
 Projenin yerel ortamınızda sorunsuz çalışması için aşağıdaki adımları izleyebilirsiniz:
 
