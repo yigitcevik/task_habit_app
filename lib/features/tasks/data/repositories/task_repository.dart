@@ -40,16 +40,19 @@ class TaskRepositoryImpl implements TaskRepository {
   @override
   Future<void> addTask(TaskModel task) async {
     await _localDataSource.addTask(task);
+    await _remoteDataSource.syncTask(task);
   }
 
   @override
   Future<void> updateTask(TaskModel task) async {
     await _localDataSource.updateTask(task);
+    await _remoteDataSource.syncTask(task);
   }
 
   @override
   Future<void> deleteTask(String id) async {
     await _localDataSource.deleteTask(id);
+    await _remoteDataSource.deleteTask(id);
   }
 }
 

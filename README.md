@@ -4,7 +4,23 @@ Bu proje, bir mülakat çalışması (**Interview Case**) olarak geliştirilmiş
 
 ---
 
-## 🚀 Nasıl Çalıştırılır?
+## Güncelleme Notları
+
+### v1.1.0 - Kalıcı Fake Server Desteği
+
+Önceki sürümde fake server verileri sadece runtime'da bellekte tutuluyordu. Uygulama yeniden başlatıldığında eklenen görevler ve alışkanlıklar kayboluyordu.
+
+**Yapılan İyileştirmeler:**
+
+- **JSON Tabanlı Veri Saklama:** Fake server artık verileri `assets/` klasöründeki başlangıç JSON dosyalarından yükleyip, uygulama çalışırken cihazın `Documents` dizinine kalıcı olarak kaydediyor.
+- **Gerçekçi API Simülasyonu:** Yeni eklenen, güncellenen veya silinen veriler JSON dosyasına yazılarak gerçek bir backend davranışı simüle ediliyor.
+- **Sıralama İyileştirmesi:** Yeni eklenen görevler ve alışkanlıklar artık listelerin en üstünde görünüyor.
+
+Bu güncelleme, Clean Architecture'ın esnekliğini göstererek Data Layer'da yapılan değişikliklerin UI katmanını etkilemediğini kanıtlamaktadır.
+
+---
+
+## Nasıl Çalıştırılır?
 
 Projenin yerel ortamınızda sorunsuz çalışması için aşağıdaki adımları izleyebilirsiniz:
 
@@ -31,7 +47,7 @@ Proje, Feature-First Clean Architecture (Özellik Odaklı Temiz Mimari) yapısı
 
 - Domain Layer: Uygulamanın temel iş modellerini (TaskModel, HabitModel) ve varlıklarını tanımlar.
 
-- Data Layer: Repository implementasyonlarını, yerel veri kaynaklarını (Hive) ve simüle edilmiş uzak sunucu (Remote DataSource) mantığını barındırır.
+- Data Layer: Repository implementasyonlarını, yerel veri kaynaklarını (Hive) ve JSON dosyası tabanlı simüle edilmiş uzak sunucu (Fake Remote DataSource) mantığını barındırır. Fake server verileri `assets/` klasöründeki JSON dosyalarından yüklenir ve uygulama çalışırken `Documents` dizinine kaydedilir.
 
 - Core: Uygulama genelinde paylaşılan sabitler (AppStrings, AppColors), temalar ve yönlendirme (GoRouter) yapılandırmasını içerir.
 

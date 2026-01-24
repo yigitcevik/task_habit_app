@@ -2,7 +2,7 @@ import 'package:flutter/material.dart';
 import 'package:go_router/go_router.dart';
 import '../constants/app_colors.dart';
 import '../constants/app_dimens.dart';
-import '../constants/app_strings.dart'; //
+import '../constants/app_strings.dart';
 
 class ScaffoldWithNavBar extends StatelessWidget {
   final Widget child;
@@ -120,7 +120,6 @@ class _NavBarItem extends StatelessWidget {
               ),
             ),
             const SizedBox(height: 2),
-
             Text(
               label,
               style: TextStyle(

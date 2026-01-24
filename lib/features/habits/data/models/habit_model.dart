@@ -1,7 +1,9 @@
 import 'package:hive/hive.dart';
+import 'package:json_annotation/json_annotation.dart';
 
 part 'habit_model.g.dart';
 
+@JsonSerializable()
 @HiveType(typeId: 3)
 class HabitModel {
   @HiveField(0)
@@ -30,6 +32,10 @@ class HabitModel {
     this.targetDays = 21,
     this.lastCompletedDate,
   });
+
+  factory HabitModel.fromJson(Map<String, dynamic> json) =>
+      _$HabitModelFromJson(json);
+  Map<String, dynamic> toJson() => _$HabitModelToJson(this);
 
   bool get isCompletedToday {
     if (lastCompletedDate == null) return false;

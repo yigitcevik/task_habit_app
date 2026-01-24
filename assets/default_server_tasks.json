@@ -1,0 +1,20 @@
+[
+  {
+    "id": "remote_1",
+    "title": "Backend Entegrasyonu (Server)",
+    "description": "Bu görev Fake API tarafından gönderildi.",
+    "createdAt": "2026-01-23T12:00:00.000",
+    "isCompleted": false,
+    "priority": "high",
+    "dueDate": "2026-01-29T12:00:00.000"
+  },
+  {
+    "id": "remote_2",
+    "title": "Eski Logları Temizle",
+    "description": "Sunucu üzerindeki gereksiz log dosyaları silindi.",
+    "createdAt": "2026-01-14T12:00:00.000",
+    "isCompleted": true,
+    "priority": "low",
+    "dueDate": "2026-01-22T12:00:00.000"
+  }
+]

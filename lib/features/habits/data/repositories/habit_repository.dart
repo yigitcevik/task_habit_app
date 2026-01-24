@@ -40,16 +40,22 @@ class HabitRepositoryImpl implements HabitRepository {
   }
 
   @override
-  Future<void> addHabit(HabitModel habit) async =>
-      await _localDataSource.addHabit(habit);
+  Future<void> addHabit(HabitModel habit) async {
+    await _localDataSource.addHabit(habit);
+    await _remoteDataSource.syncHabit(habit);
+  }
 
   @override
-  Future<void> updateHabit(HabitModel habit) async =>
-      await _localDataSource.updateHabit(habit);
+  Future<void> updateHabit(HabitModel habit) async {
+    await _localDataSource.updateHabit(habit);
+    await _remoteDataSource.syncHabit(habit);
+  }
 
   @override
-  Future<void> deleteHabit(String id) async =>
-      await _localDataSource.deleteHabit(id);
+  Future<void> deleteHabit(String id) async {
+    await _localDataSource.deleteHabit(id);
+    await _remoteDataSource.deleteHabit(id);
+  }
 }
 
 final habitLocalDataSourceProvider = Provider<HabitLocalDataSource>((ref) {

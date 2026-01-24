@@ -18,7 +18,7 @@ void main() {
 
     test('isCompletedToday should return false if date was yesterday', () {
       final now = DateTime.now();
-      final yesterday = now.subtract(const Duration(days: 1));
+      final yesterday = now.subtract(const Duration(hours: 12));
 
       final habit = HabitModel(
         id: '1',

@@ -38,8 +38,6 @@ class HabitNotifier extends StateNotifier<HabitState> {
 
   Future<void> loadHabits() async {
     final localHabits = _repository.getLocalHabits();
-
-    // Streak sıfırlama kontrolü
     final updatedHabits = localHabits.map((habit) {
       if (habit.isStreakExpired && habit.streak > 0) {
         final resetHabit = habit.copyWith(streak: 0);

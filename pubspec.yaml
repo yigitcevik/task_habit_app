@@ -5,7 +5,7 @@ publish_to: 'none'
 version: 1.0.0+1
 
 environment:
-  sdk: ^3.10.7
+  sdk: '>=3.0.0 <4.0.0'
 
 dependencies:
   flutter:
@@ -21,6 +21,7 @@ dependencies:
 
   # Network & Data
   dio: ^5.4.3
+  path_provider: ^2.1.5
 
   # Local Storage
   hive: ^2.2.3
@@ -54,3 +55,6 @@ dev_dependencies:
 
 flutter:
   uses-material-design: true
+  assets:
+    - assets/default_server_tasks.json
+    - assets/default_server_habits.json

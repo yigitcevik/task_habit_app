@@ -54,3 +54,28 @@ class HabitModelAdapter extends TypeAdapter<HabitModel> {
           runtimeType == other.runtimeType &&
           typeId == other.typeId;
 }
+
+// **************************************************************************
+// JsonSerializableGenerator
+// **************************************************************************
+
+HabitModel _$HabitModelFromJson(Map<String, dynamic> json) => HabitModel(
+      id: json['id'] as String,
+      title: json['title'] as String,
+      createdAt: DateTime.parse(json['createdAt'] as String),
+      streak: (json['streak'] as num?)?.toInt() ?? 0,
+      targetDays: (json['targetDays'] as num?)?.toInt() ?? 21,
+      lastCompletedDate: json['lastCompletedDate'] == null
+          ? null
+          : DateTime.parse(json['lastCompletedDate'] as String),
+    );
+
+Map<String, dynamic> _$HabitModelToJson(HabitModel instance) =>
+    <String, dynamic>{
+      'id': instance.id,
+      'title': instance.title,
+      'createdAt': instance.createdAt.toIso8601String(),
+      'streak': instance.streak,
+      'targetDays': instance.targetDays,
+      'lastCompletedDate': instance.lastCompletedDate?.toIso8601String(),
+    };

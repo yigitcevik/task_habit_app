@@ -31,5 +31,7 @@ final filteredTaskListProvider = Provider<List<TaskModel>>((ref) {
     }).toList();
   }
 
+  tempTasks.sort((a, b) => b.createdAt.compareTo(a.createdAt));
+
   return tempTasks;
 });

@@ -17,7 +17,8 @@ class HabitListView extends ConsumerWidget {
   @override
   Widget build(BuildContext context, WidgetRef ref) {
     final habitState = ref.watch(habitNotifierProvider);
-    final habits = habitState.habits;
+    final habits = List.of(habitState.habits)
+      ..sort((a, b) => b.createdAt.compareTo(a.createdAt));
 
     return Scaffold(
       body: Column(

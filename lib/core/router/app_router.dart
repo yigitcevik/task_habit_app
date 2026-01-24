@@ -7,6 +7,7 @@ import '../../features/tasks/presentation/views/task_form_view.dart';
 import '../../features/tasks/data/models/task_model.dart';
 import '../../features/habits/presentation/views/habit_list_view.dart';
 import '../../features/habits/presentation/views/habit_form_view.dart';
+import '../../features/habits/data/models/habit_model.dart';
 
 final routerProvider = Provider<GoRouter>((ref) {
   return GoRouter(
@@ -45,7 +46,8 @@ final routerProvider = Provider<GoRouter>((ref) {
       GoRoute(
         path: '/habit-form',
         builder: (context, state) {
-          return const HabitFormView();
+          final habitToEdit = state.extra as HabitModel?;
+          return HabitFormView(habitToEdit: habitToEdit);
         },
       ),
     ],

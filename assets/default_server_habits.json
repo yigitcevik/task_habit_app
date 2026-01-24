@@ -1,0 +1,18 @@
+[
+  {
+    "id": "remote_habit_1",
+    "title": "Her Gün Kod Yaz",
+    "createdAt": "2026-01-14T12:00:00.000",
+    "streak": 10,
+    "targetDays": 365,
+    "lastCompletedDate": "2026-01-23T12:00:00.000"
+  },
+  {
+    "id": "remote_habit_2",
+    "title": "İngilizce Çalış",
+    "createdAt": "2026-01-21T12:00:00.000",
+    "streak": 3,
+    "targetDays": 30,
+    "lastCompletedDate": "2026-01-24T12:00:00.000"
+  }
+]
